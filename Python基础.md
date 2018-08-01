@@ -1,5 +1,5 @@
 # Python基础
-## 字符串
+## 一、字符串
 ### 1、转义字符
 (1)`\'='`
 
@@ -15,5 +15,12 @@
     `print("I love %s"%"you")`
     `print("I am %s,i am %d years old!"%("ZZT",21))`
 #### 利用format函数格式化字符串
-
+    `s="Yes,i am {1} years old.I am {0}.I am {1} years old.".format("ZZT",21)`
+    `print(s)`
 ### 3、内建函数
+
+## 二、None
+表示什么都没有<br> 
+如果函数没有返回值，可以返回None<br> 
+用来占位置<br> 
+用来接触变量绑定<br> 
