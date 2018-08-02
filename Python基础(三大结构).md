@@ -81,6 +81,18 @@ else:
     print("我和小明是好朋友!")
 ```
 ### 2、while循环
+#### while语法：
+while　条件表达式:  
+　　　　语句块  
+```python
+#本钱有10万，年利率为0.067，多少年能赚到20万
+money=100000
+year=0
+while money<200000:
+      money*=(1+0.067)
+      year+=1
+      print("第{0}年，赚到了{1}元！".format(year,money))
+```
 ### 3、循环之break，continue，pass
 break：无条件结束整个循环。  
 continue：无条件结束本次循环，重新进入下一轮。  
