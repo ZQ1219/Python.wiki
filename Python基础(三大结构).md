@@ -44,7 +44,7 @@ elif　条件表达式:
 　　语句2  
 else:  
 　　语句1
-### if语句其它
+### 4、if语句其它
 Python没有switch语句!
 ## 二、顺序
 
@@ -69,7 +69,7 @@ for name in ['zzt','zq','zlx']:
 for i in range(1,11):
     print(i)
 ```
-**for-else语句**
+**for-else语句**  
 当for循环结束的时候，会执行else语句  
 ```python
 for name in ['XM','XL','XG']:
@@ -93,6 +93,8 @@ while money<200000:
       year+=1
       print("第{0}年，赚到了{1}元！".format(year,money))
 ```
+**while-else语句：**  
+当while循环结束的时候，会执行else语句 
 ### 3、循环之break，continue，pass
 break：无条件结束整个循环。  
 continue：无条件结束本次循环，重新进入下一轮。  
