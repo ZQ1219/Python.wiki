@@ -67,3 +67,21 @@ def stu(**kwargs)：
 stu(name="zzt", age=21, love="zq")
 
 ```
+**收集参数混合调用的顺序问题**
+收集参数、关键字参数、普通参数可以混合使用  
+使用规则：普通参数和关键字参数优先  
+定义的时候一般找普通参数，关键字参数，收集参数tuple，收集参数dict  
+```python
+def stu(name, age, *args, hobby="没有", **kwargs):
+    print("我叫{0},我今年{1}岁".format(name,age))
+    if hobby == "没有"：
+       print("我没有爱好。")
+    else:
+       print("我的爱好是{0}".format(hobby))
+    for i in args:
+       print(i)
+    for k,v in kwargs.items():
+       print(k,"---",v)
+#函数的调用
+stu(name, age, "zzt", hobby="足球",hobby2="旅游")
+```
