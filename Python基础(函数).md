@@ -56,3 +56,14 @@ def stu(*args):
 #函数的调用
 stu("zhangqi", 21, "xian", "single")
 ```
+**收集参数之关键字参数**
+```python
+#把关键字参数按字典格式存入收集参数
+def stu(**kwargs)：
+    print("大家好，我自我介绍一下：")
+    for k,v in kwargs.items():
+        print(k,"---",v)
+#函数的调用
+stu(name="zzt", age=21, love="zq")
+
+```
