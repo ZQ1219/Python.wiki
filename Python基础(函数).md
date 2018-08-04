@@ -1,5 +1,5 @@
 # 函数
-## 函数的定义与使用
+## 一、函数的定义与使用
 ·代码的一种组织形式  
 ·一个函数一般完成一项特定的功能  
 ```Python
@@ -23,8 +23,36 @@ print(str)
 def reg(name,age,gender="male")
 
 ```
-## print函数
+## 二、print函数
 注意：print函数打印完毕后默认换行。
-## 查找函数帮助文档
+## 三、查找函数帮助文档
 `help(print)`
-
+## 四、函数的类别
+1、普通参数  
+2、默认参数  
+3、关键字参数  
+4、收集参数  
+**关键字参数**
+```python
+#关键字参数
+def stu(name="No name"，age=0，addr="No addr"):
+    print("I am a stydent!")
+    print("我叫{0}，我今年{1}岁，我住在{2}".format(name,age,addr))
+#函数的调用
+#好处：能够避免传参时的变量位置错误导致问题
+n = "zhangzhengtong"
+a = 18
+addr = "西安电子科技大学"
+stu(age=a, name=n, addr=addr)
+```
+**收集参数**
+```python
+#收集参数
+#把没有位置，不能和定义时的参数位置想对应的参数，放入到一个特定的数据结构中
+def stu(*args):
+    print("我自我介绍一下自己：")
+    for item in args:
+        print(item)
+#函数的调用
+stu("zhangqi", 21, "xian", "single")
+```
