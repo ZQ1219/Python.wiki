@@ -127,4 +127,34 @@ a.remove(666)
 
 # clear 清空列表里的数据
 a.clear()
+
+# reverse 翻转列表内容
+a.reverse()
+
+# extend 扩展列表，把一个直接拼接到另一个列表后面
+a.extend(b)
+
+# count 查找列表中指定值的元素的个数
+a = [1,1,2,3,4]
+a.count(1)
+
+# copy 拷贝，浅拷贝
+#list类型，简单赋值操作，是传地址
+a = [1,2,3,4]
+b = a
+#为了解决以上问题，list赋值采用copy函数
+#此时a和b的地址不一样
+b = a.copy()
+
+# 深拷贝和浅拷贝的区别
+# 浅拷贝只拷贝一层，对于嵌套列表，列表内部的列表的地址一致
+a = [1,2,3,[10,20,30]]
+b = a.copy()
+print(id(a))
+print(id(b))
+print(id(a[3]))
+print(id(b[3]))
+a[3][2] = 666
+print(a)
+print(b) 
 ```
