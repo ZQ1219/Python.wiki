@@ -118,14 +118,36 @@ print(c)
 ```
 5、使用乘号操作list  
 列表直接跟一个整数相乘，相当于把n个列表接在一起  
+
 6、列表的遍历  
 for    
 while  
+
 7、双层列表循环  
 ```python
 #a为嵌套列表，也叫双层列表
+#k,v,w的个数要与解包出来的变量的个数一直
 a = [ ["one",1],["two",2],["three",3] ]
 for k,v in a:
     print(k,"---",v)
 ```
 
+8、列表内涵  
+```python
+#将a列表的每个数都乘10，构成b列表
+a = [1,2,3,4,5]
+b = [i*10 for i in a]
+print(b)
+
+#过滤原来list中的内容并放入新列表
+#比如原有列表a，需要把a中的偶数生成新的列表b
+a = [x for x in range[1,35]]
+b = [m for m in a if m % 2 ==0]
+print(b)
+
+#列表生成可以嵌套
+a = [x for x in range[1,4]]
+b = [x for x in range[100,400] if x % 100 ==0]
+c = [m+n for m in a for n in b]
+print(c)
+```
