@@ -105,10 +105,26 @@ print(c)
 
 9、列表的常用函数  
 ```python
-#len:求列表的长度
-#max:求列表中的最大值
-#min:求列表中的最小值
-#list:将其它格式的数据转换成列表
+# len:求列表的长度
+# max:求列表中的最大值
+# min:求列表中的最小值
+
+# list:将其它格式的数据转换成列表
 s = "l love you"
 print(list(s))
+
+# append 插入一个内容，在末尾追加
+# insert 在指定位置插入，插入位置是index前面
+a = [i for i in range(1,5)]
+a.append(100)
+a.insert(3,666)
+
+# pop 把最后一个元素取出
+print(a.pop())
+
+# remove 在列表中删除指定的值的元素
+a.remove(666)
+
+# clear 清空列表里的数据
+a.clear()
 ```
