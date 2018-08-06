@@ -5,7 +5,7 @@
 1、全局(global):在函数外部定义  
 2、局部(local)：在函数内部定义
 
-**LEGB原则：**  
+**变量访问的搜索顺序(LEGB原则)：**  
 L:(local) 局部作用域  
 E:(Enclosing function local) 外部嵌套函数作用域  
 G:(Global module) 函数定义所在模块作用域  
