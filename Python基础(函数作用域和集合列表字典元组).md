@@ -145,7 +145,7 @@ a = [x for x in range[1,35]]
 b = [m for m in a if m % 2 ==0]
 print(b)
 
-#列表生成可以嵌套
+#列表生成可以嵌套,也可以使用条件表达式
 a = [x for x in range[1,4]]
 b = [x for x in range[100,400] if x % 100 ==0]
 c = [m+n for m in a for n in b]
