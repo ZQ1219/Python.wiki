@@ -23,6 +23,38 @@ if 2 in s:
 # for循环
 
 # 集合的内涵
+# 以下集合在初始化后自动过滤掉重复的元素
+s = {1,1,2,3,4,5,5,5}
+print(s)
+```
+## 四、集合函数
+```python
+# len,max,min与其它基本函数一致
 
+# set：生成一个集合
+
+# add：在集合内添加元素
+s = {1}
+s.add(334)
+print(s)
+
+# clear：清空集合内的数据
+s.clear()
+
+# copy:拷贝
+# remove：移除指定的值，直接改变原有的值，如果要删除的值不存在，则报错
+# discard：移除指定的值，和remove一样，但是如果要删除的值不存在，则报错
+s = {1,1,2,3,4}
+s.remove(1)
+s.discard(3)
+
+# pop 随机移除一个元素
+
+# 集合函数
+# intersection：交集
+# difference：差集
+# union：并集
+# issubset：检查一个集合是否为另一个的子集
+# issuperset：检查一个集合是否是拎一个的超集
 ```
 
