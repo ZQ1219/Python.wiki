@@ -43,6 +43,43 @@ for k in d.keys():
 #只访问字典的值
 for k in d.values():
 　　print(v)
+#注意一下特殊用法
+for k,v in d.items():
+　　print(k,"---",v)
 
+# 字典生成式
+d = {"one":1,"two":2,"three":3}
+# 常规字典生成式
+dd = {k:v for k,v in d.items() if v % 2 ==}
+print(dd)
+```
 
+## 字典相关函数
+```python
+# 通用函数：len，max，min，dict
+# str(字典):返回字典的字符串格式
+d = {"one":1,"two":2,"three":3}
+print(str(d))
+
+# clear：清空字典
+# items：返回字典的键值对组成的元组格式
+d = {"one":1,"two":2,"three":3}
+i = d.items()
+
+# keys：返回字典的键组成的一个结构
+k = d.keys()
+
+# values：返回字典的值组成的一个结构
+v = d.values()
+
+# get：根据制定键返回相应的值，好处式，可以设置默认值，不报错
+d = {"one":1,"two":2,"three":3}
+#get默认值是None，可以设置
+d.get("one",100)
+d.get("one")
+
+# fromkeys:使用指定的序列作为键，使用一个值作为字典的所有的键的值
+d = ["one","two","three"]
+# 注意fromkeys两个参数的类型
+L = dict.fromkeys(d,"haha")
 ```
