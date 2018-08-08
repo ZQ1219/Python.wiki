@@ -108,6 +108,37 @@ class Teacher(Person):
 　　　子类一旦继承父类，则可以使用父类中除私有成员外的所有内容  
 　　　子类继承父类后并没有将父类成员完全复制到子类中，而是用过引用关系访问调用  
 　　　子类可以定义独有的属性和方法  
+　　　子类中定义的成员和父类成员如果相同，则优先使用子类成员  
+　　　子类如果想扩充父类的方法，可以在定义新方法的同时访问父类成员来进行代码重用，可以使用　父类名.父类成员　的格式来调用父类成员，也可以使用super().父类成员的格式来调用  
+　　　继承变量函数的查找顺序问题：没育
+　　　　　　优先查找自己的变量；  
+```python
+class Person():
+     name = "Noname"
+     age = 0
+     __score = 0   #考试成绩是private类型
+     _petname = "sec"   #小名是protected类型，子类可以使用，不能公用
+     def sleep(self):
+         print("Sleeping....")
+     def work(self):
+         print("Working....")
+
+class Teacher(Person):
+     teacher_id = "123"
+     def make_test(self):
+         print("Testing....")
+     def work(self):
+         # 扩充父类的功能，只需要调用父类相应的函数
+         Person.work(self)
+         # 扩充父类的另一种方法
+         # super代表得到父类
+         super().work()
+         self.make_test()
+
+t = Teacher()
+t.work()
+print(t.name)
+```
 (3)多态  
 
 
