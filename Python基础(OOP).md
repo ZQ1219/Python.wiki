@@ -38,4 +38,26 @@ Student.__dict__
 (6)通过对象对类中成员重新赋值或者通过对对象添加成员时，对应成员会保存在对象中，而不会修改类成员  
 
 4、关于self  
+(1)self在对象的方法中表示当前对象本身，如果通过对象调用方法，，那么该对象会自动传入到当前的第一个参数中  
+注意：self不是关键字，可以改成别的变量名  
+(2)方法中有self形参的方法成为非绑定类的方法，可以通过对象访问；没有self的是绑定类的方法，只能通过类访问
+(3)使用类访问绑定类的方法时，如果类方法中需要访问当前类的成员，可以通过__class__成员名来访问
+```python
+class Teacher():
+     name = "ZZT"
+     age = 21
+     def say(self):
+         self.name = "ZQ"
+         self.age = 20
+         print("My name is {0}".format(self.name))
+         print("My age is {0}".format(self.age))
+     def sayAgain():
+         print(__class__.name)
+         print(__class__.age)
+         print("Hello my dear!")
+t = Teacher()
+t.say()
+# 调用绑定类函数使用类名
+Teacher.sayAgain()
+```
 
