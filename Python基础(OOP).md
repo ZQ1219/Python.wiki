@@ -52,12 +52,18 @@ class Teacher():
          print("My name is {0}".format(self.name))
          print("My age is {0}".format(self.age))
      def sayAgain():
+# 调用类的成员变量使用__class__
          print(__class__.name)
          print(__class__.age)
          print("Hello my dear!")
 t = Teacher()
+# 此时。系统会默认把a作为第一个参数传入函数
 t.say()
+# 此时，self被a替换
+Teacher.say(t)
 # 调用绑定类函数使用类名
 Teacher.sayAgain()
+# 同样可以把A作为参数传入
+A.say(A)
 ```
 
