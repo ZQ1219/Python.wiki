@@ -81,7 +81,7 @@ A.say(A)
 　　　在成员名前面添加两个下划线即可：__age  
 　　　python的私有不是真正的私有，是一种称为name manngling的改名策略，可以使用对　象._classname_attributename访问
 注意：public，protected，private都不是关键字  
-(2)继承
+(2)继承  
 继承就是一个类可以获得另外一个类中的成员属性和成员方法  
 作用：减少代码，增加代码的复用功能，同时可以设置类与类之间的关系  
 
@@ -116,6 +116,32 @@ class Teacher(Person):
 　　　在类进行实例化之前进行调用  
 　　　如果定义了构造函数，则实例化时使用构造函数，不查找父类构造函数  
 　　　如果子类没有定义，父类的构造函数带参数，则构造对象时的参数应该按父类参数构造  
+```python
+class A():
+     def __init__(self):
+         print("A")
+class B(A):
+     def __init__(self,name):
+         print("B")
+         print(name)
+# 如果子类想扩展父类的构造函数，有两种方法实现
+# 1、通过父类名调用
+class C(B):
+     def __init__(self,name):
+         # 首先调用父类的构造函数
+         B.__init__(self,name)
+         # 其次再增加自己的功能
+         print("这是C中附加的功能")
+
+# 2、使用super调用
+class C(B):
+     def __init__(self,name):
+         # 首先调用父类的构造函数
+         super(C,self).__init__(name)
+         # 其次再增加自己的功能
+         print("这是C中附加的功能")
+
+```
 super  
 　　　super不是关键字，而是一个类  
 　　　super的作用是获取MRO列表中的第一个类  
@@ -166,7 +192,14 @@ class SuperMan(Person,Fish):
 s = SuperMan("ZZT")
 s.fly()
 ```
-
+菱形继承问题：  
+　　多个子类继承于同一个父类，这些子类又被同一个类继承，于是继承关系形成了一个菱形  
+　　关于多继承的MRO  
+　　　　MRO就是多继承中，用于保存继承顺序的一个列表  
+　　MRO列表的计算原则：  
+　　　　子类永远在父类前面  
+　　　　如果多个父类，则根据继承语法中括号内类的书写顺序存放  
+　　　　如果多个类继承了同一个父类：孙子类中只会选取继承语法括号中第一个父类的父类  
 (3)多态  
 
 
