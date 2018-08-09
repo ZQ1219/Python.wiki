@@ -110,8 +110,16 @@ class Teacher(Person):
 　　　子类可以定义独有的属性和方法  
 　　　子类中定义的成员和父类成员如果相同，则优先使用子类成员  
 　　　子类如果想扩充父类的方法，可以在定义新方法的同时访问父类成员来进行代码重用，可以使用　父类名.父类成员　的格式来调用父类成员，也可以使用super().父类成员的格式来调用  
-　　　继承变量函数的查找顺序问题：没育
-　　　　　　优先查找自己的变量；  
+　　　继承变量函数的查找顺序问题：
+　　　　　　优先查找自己的变量；没有则查找父类；
+构造函数：  
+　　　在类进行实例化之前进行调用  
+　　　如果定义了构造函数，则实例化时使用构造函数，不查找父类构造函数  
+　　　如果子类没有定义，父类的构造函数带参数，则构造对象时的参数应该按父类参数构造  
+super  
+　　　super不是关键字，而是一个类  
+　　　super的作用是获取MRO列表中的第一个类  
+　　　super与父类之间没有任何实质性的关系，但通过super可以调用到父类  
 ```python
 class Person():
      name = "Noname"
@@ -139,6 +147,26 @@ t = Teacher()
 t.work()
 print(t.name)
 ```
+单继承和多继承：  
+```python
+class Fish():
+      def __init__(self,name):
+          self.name = name
+      def swim(self):
+          print("I am swiming....")
+
+class Person():
+      def __init__(self,name):
+          self.name = name
+      def work(self):
+          print("I am working....")
+class SuperMan(Person,Fish):
+      def __init__(self,name):
+          self.name = name
+s = SuperMan("ZZT")
+s.fly()
+```
+
 (3)多态  
 
 
