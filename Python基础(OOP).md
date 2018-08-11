@@ -3,10 +3,10 @@
 类：抽象名词，代表一个集合，共性的事物  
 对象：具象的事物单个个体  
 
-1、类的内容  
+## 1、类的内容  
 　(1)属性：表明事物的特征  
 　(2)成员方法：表明事物功能或动作  
-2、类的基本实现  
+## 2、类的基本实现  
 　(1)类的命名：  
 　　·遵守变量名的规范  
 　　·大驼峰(由一个或者多个单词构成，每个单词首字母大写，单词和单词直接相连)  
@@ -29,7 +29,7 @@ mingyue = Student()
 #可以通过如下方法查看某个类的所有成员，左右两边是两个下划线
 Student.__dict__
 ```
-3、类和对象的成员分析  
+## 3、类和对象的成员分析  
 (1)类和对象都可以存储成员，成员可以归类所有，也可以归对象所有  
 (2)类存储成员时使用的是与类关联的一个对象  
 (3)独享存储成员是存储在当前对象中  
@@ -37,7 +37,7 @@ Student.__dict__
 (5)创建对象的时候，类中的成员不会放入对象当中，而是得到一个空对象，没有成员  
 (6)通过对象对类中成员重新赋值或者通过对对象添加成员时，对应成员会保存在对象中，而不会修改类成员  
 
-4、关于self  
+## 4、关于self  
 (1)self在对象的方法中表示当前对象本身，如果通过对象调用方法，，那么该对象会自动传入到当前的第一个参数中  
 注意：self不是关键字，可以改成别的变量名  
 (2)方法中有self形参的方法成为非绑定类的方法，可以通过对象访问；没有self的是绑定类的方法，只能通过类访问  
@@ -67,7 +67,7 @@ Teacher.sayAgain()
 A.say(A)
 ```
 
-5、面向对象的三大特性  
+## 5、面向对象的三大特性  
 (1)封装    
 封装就是对对象的成员进行访问限制  
 封装的三个级别：  
@@ -209,7 +209,83 @@ s.fly()
 (4)Mixin设计模式  
 主要采用多继承方式对类的功能进行扩展  
 　　使用Mixin实现多继承的时候非常小心  
-　　　　首先他必须表示
+　　　　首先他必须表示某一单一功能，而不是某个物品  
+　　　　职责必须单一，如果有多个功能，则写多个Mixin  
+　　　　Mixin不能依赖于子类的实现  
+　　　　子类即使没有继承这个Mixin类，也能照样工作，只是缺少了某个功能  
+功能：  
+　　使用Mixin可以在不对类进行任何修改的情况下，扩充功能  
+　　可以方便的组织和维护不同功能组件的划分  
+　　可以根据需要任意调整功能类的组合  
+　　可以避免创建很多新的类，导致类的继承混乱  
+```python
+#Mixin案例
+class TeacherMixin():
+     def work():
+         print("work")
+class StudentMixin():
+     def study():
+         print("Study")
+class TutorMixin(Person,TeacherMIxin,StudentMixin):
+      pass
+tt = TutorMixin()
+print(TutorMixin.__mro__)
+print(tt.__dict__)
+print(TutorMixin.__dict__)
+```
+(5)相关函数  
+issubclass：检测一个类是否是另一个类的子类    
+isinstance：检测一个对象是否是一个类的实例  
+hasattr：检测一个对象是否有成员XXX  
+dir:获取对象的成员列表  
+```python
+# issubclass
+class A():
+     pass
+class B():
+     pass
+class C():
+     pass
+print(issubclass(B,A))
+print(issubclass(C,A))
+
+# isinstance
+class A():
+      pass
+a = A()
+print(isinstance(a,A))
+
+# hasattr
+class A():
+     name = "ZZT"
+a = A()
+print(hasattr(a,"name"))
+print(hasattr(a,"age"))
+
+```
+## 6、类的成员描述符（属性）
+类的成员描述符是为了在类中对类的成员属性进行相关操作而创建的一种方式  
+　　get：获取属性的操作  
+　　set：修改或添加属性操作  
+　　delete：删除属性的操作  
+三种方法：  
+　　使用类实现描述器　　
+　　使用属性修饰符  
+　　使用property函数：property(fget, fset, fdel, doc)
+　　
+```python
+class Student():
+     def __init__(self, name, age):
+         self.name = name
+         self.age = age
+         self.setName(name)
+     def intro(self):
+         print("Hai,my name is {0}".format(name))
+     def setName(self,name):
+         self.name = name.upper()
+s1 = Student("LIU Ying",19)
+s1.intro()
+```
 
 
 
