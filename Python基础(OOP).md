@@ -271,8 +271,11 @@ print(hasattr(a,"age"))
 三种方法：  
 　　使用类实现描述器　　
 　　使用属性修饰符  
-　　使用property函数：property(fget, fset, fdel, doc)
-　　
+　　使用property函数：property(fget, fset, fdel, doc)  
+无论哪种修饰符都是为了对成员属性进行相应的控制  
+　　类的方式：适合多个类中的多个属性共用一个描述符  
+　　property：适合当前类中使用，可以控制一个类中多个属性  
+　　属性修饰符：适合当前类中使用，控制一个类中的一个属性  
 ```python
 class Student():
      def __init__(self, name, age):
@@ -287,5 +290,49 @@ s1 = Student("LIU Ying",19)
 s1.intro()
 ```
 
+## 7、类的内置属性  
+__dict__: 以字典的方式显示类的成员组成   
+__doc__:获取类的文档信息  
+__name__:获取类的名称，如果在模块中使用，获取模块的名称  
+__bases__:获取某个类的所有父类，以元组的方式显示  
+
+## 8、类的常用魔术方法  
+魔术方法就是不需要认为调用的方法，基本是在特定的时刻自动触发  
+魔术方法的统一特征：方法名被前后两个下划线包裹  
+操作类：
+　　__init__:构造函数  
+　　__new__:对象实例化方法，此函数较特殊，不需要使用  
+　　__call__:对象当函数的时候触发    
+　　__str__:当对象被当做字符串使用的时候调用  
+　　__repr__:返回字符串  
+描述符相关：　　
+　　__set__:
+　　__get__:
+　　__delet__:
+
+
+```python
+# __call__举例
+class A():
+    def __init__(self,name = 0):
+        print("哈哈，我被调用了")
+    def __call__(self):
+        print("我又一次被调用了")
+a = A()
+a()
+```
+```python
+# __str__举例
+class A():
+    def __init__(self,name = 0):
+        print("哈哈，我被调用了")
+    def __call__(self):
+        print("我又一次被调用了")
+    def __str__(self):
+        return "哈哈哈，我在这"
+a = A()
+print(a)
+```
+　　
 
 
