@@ -306,10 +306,24 @@ __bases__:获取某个类的所有父类，以元组的方式显示
 　　__str__:当对象被当做字符串使用的时候调用  
 　　__repr__:返回字符串  
 描述符相关：　　
-　　__set__:
-　　__get__:
-　　__delet__:
-
+　　__set__:  
+　　__get__:  
+　　__delet__:  
+属性操作相关：  
+　　__getattr__:访问一个不存在的属性时触发  
+　　__setattr__:对成员属性进行设置的时候触发  
+　　　　参数：
+　　　　　　self用来获取当前对象  
+　　　　　　被设置的属性名称，以字符串形式出现  
+　　　　　　需要对属性名称设置的值  
+　　　　作用：进行属性设置的时候进行验证或者修改  
+　　　　注意：在该方法中不能对属性直接进行赋值操作，否则死循环  
+运算分类相关魔法函数：  
+　　__gt__:进行大于判断的时候触发的函数  
+　　　　参数：  
+　　　　　　self  
+　　　　　　第二个参数是第二个对象  
+　　　　　　返回值可以是任意值，推荐返回布尔值  
 
 ```python
 # __call__举例
@@ -333,6 +347,64 @@ class A():
 a = A()
 print(a)
 ```
-　　
+```python
+# __getattr__举例
+class A():
+     name = "NoName"
+     age = 18
+     def __getattr__(self,name):
+         print("没有找到该属性")
+         print(name)
+a = A()
+print(a.name)
+print(a.addr)
+```
+```python
+# __setattr__举例
+class Person():
+     def __init__(self):
+         pass
+     def __setattr__(self, name, value):
+         print("设置属性：{0}".format(name))
+         # 下面的语句会导致死循环
+         # self.name = value
+         # 此种情况，为了避免死循环，规定统一调用父类魔法函数
+         super().__setattr__(name, value)
+p = Person()
+print(p.__dict__)
+p.age = 18
+```
+
+## 9、类和对象的三种方法  
+实例方法：  
+　　需要实例化对象才能使用的方法，使用过程中可能需要截至对象的其他对象的方法完成  
+静态方法：
+　　不需要实例化，通过类直接访问  
+类方法：  
+　　不需要实例化  
+```python
+class Person:
+     # 实例方法
+     def eat(self):
+         print(self)
+         print("Eating....")
+     # 类方法
+     # 类的第一个参数，一般命名为cls，区别与self
+     def play(cls):
+         print(cls)
+         print("Playing....")
+     # 静态方法
+     # 不需要用第一个参数表示自身或者类
+     def say():
+         print("Saying....")
+
+yueyue = Person()
+# 实例方法
+yueyue.eat()
+# 类方法
+Person.play()
+# 静态方法
+Person.say()
+```
 
 
