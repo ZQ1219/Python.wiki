@@ -406,5 +406,95 @@ Person.play()
 # 静态方法
 Person.say()
 ```
+## 10、抽象类
+抽象方法：没有具体实现内容的方法成为抽象方法  
+抽象方法的主要意义是规范了子类的行为和接口  
+抽象类的使用需要借助abc模块  
+　　　　import abc  
+抽象类：包含抽象方法的类叫抽象类，通常称为ABC类  
+抽象类的使用：  
+　　　抽象类可以包含抽象方法，也可以包含具体方法  
+　　　抽象类中可以有方法也可以有属性  
+　　　抽象类不能实例化  
+　　　必须继承才可以使用，且继承的子类必须实现所有继承的抽象方法  
+　　　假定子类没有实现所有继承的抽象方法，则子类也不能实例化  
+　　　抽象类的主要作用是设定类的标准，以便于开发的时候具有统一的规范  
 
+```python
+# 抽象方法
+class Animal():
+     def sayHello(self):
+         pass
 
+class Dog(Animal):
+      pass
+
+class Person(Animal):
+      pass
+
+# 抽象类的实现
+import abc
+
+# 声明一个类并且指定当前类的元类
+class Human(metaclass=abc.ABCMeta):
+
+    #定义一个抽象的方法
+    def smoking(self):
+        pass
+
+    #定义类抽象方法
+    def drink():
+        pass
+
+    #定义静态抽象方法
+    def play():
+        pass
+
+```
+
+## 11、自定义类  
+类其实是一个类定义和各种方法的自由组合  
+可以定义类和函数，然后自己通过类直接赋值  
+可以借助MethodType实现  
+借助type实现  
+```python
+# 自己组装一个类  
+class A():
+      pass
+
+def say(self):
+    print("Saying.....")
+
+A.say = say
+a = A()
+a.say()
+
+# 组装类2
+from types import MethodType
+
+class A():
+      pass
+
+def  say(self):
+     print("Saying......")
+
+a = A()
+a.say = MethodType(say,A)
+a.say()
+
+# 利用type造一个类
+
+#先定义类应该具有的成员函数
+def say(self):
+    print("haha")
+
+def talk(self):
+    print("Talking")
+
+# 用type来创建一个类
+A = type("AName",(object, ),{"class_say":say, "class_talk":talk}) 
+# 然后可以像正常访问一样使用类
+a = A()
+a.class_say()
+a.class_talk()
+```
