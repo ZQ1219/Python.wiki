@@ -457,6 +457,8 @@ class Human(metaclass=abc.ABCMeta):
 可以定义类和函数，然后自己通过类直接赋值  
 可以借助MethodType实现  
 借助type实现  
+利用元类实现-MetaClass  
+　　元类是类，被用来创造别的类  
 ```python
 # 自己组装一个类  
 class A():
@@ -468,7 +470,9 @@ def say(self):
 A.say = say
 a = A()
 a.say()
+```
 
+```python
 # 组装类2
 from types import MethodType
 
@@ -481,7 +485,9 @@ def  say(self):
 a = A()
 a.say = MethodType(say,A)
 a.say()
+```
 
+```python
 # 利用type造一个类
 
 #先定义类应该具有的成员函数
@@ -497,4 +503,21 @@ A = type("AName",(object, ),{"class_say":say, "class_talk":talk})
 a = A()
 a.class_say()
 a.class_talk()
+```
+
+```python
+# 元类演示
+# 元类的写法是固定的，必须继承自type
+# 元类一般命名以MetaClass结尾
+class TulingMetaClass(type):
+     # 注意一下写法
+     def __new__(cls, name, bases, attrs):
+         # 编写业务
+         return type.__new__(cls, name, bases, attrs)
+
+class Teacher(object, metaclass=TulingMetaClass):
+      pass
+t = Teacher()
+t.__dict__
+
 ```
