@@ -39,6 +39,48 @@ m3 = calendar.month(2018, 3)
 # monthrange():获取一个月的周几开始，天数
 # 格式：calendar.monthrange(年，月)
 # 回值：元组(周几开始，总天数)
+t = calendar.monthrange(2017, 3)
+```
 
+## time模块
+### 时间戳
+　　-一个时间表示，表示不同语言，可以是整数或者浮点数  
+　　-是从1970年1月1日0时0分0秒到现在经历的秒数  
+```python
+# 需要单独导入
+import time
+
+# 时间模块的属性
+# timezone：当前时区和UTC时间相差的秒数，东八区的是-28800
+# daylight：测试当前是否是夏令时时间状态，0代表是
+
+# 得到时间戳
+time.time()
+
+# localtime:得到当前时间的时间结构
+# astime()：返回元组的正常字符串化后的时间格式
+t = time.localtime()
+tt = time.asctime(t)
+
+# ctime:获取字符串化的当前时间
+t = time.ctime()
+
+```
+
+## datetime模块
+-datetimer提供日期和时间的运算和表示  
+```python
+# datetime常见属性
+# datetime.date:一个理想的日期，提供year，month，day属性
+print(datetime.date(2018, 8, 19))
+
+
+# timeit-时间测量工具
+# 测量程序运行时间间隔
+def p():
+　　time.sleep(3.6)
+t1 = time.time()
+p()
+print(time.time() - t1)
 
 ```
