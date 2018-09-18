@@ -84,3 +84,64 @@ p()
 print(time.time() - t1)
 
 ```
+## os模块
+与操作系统相关，主要是文件操作  
+与系统相关的操作，主要包含在三个模块里  
+　　-os ，操作系统目录相关  
+　　-os.path，系统路径相关操作  
+　　-shutil，高级文件操作，目录树的操作，文件复制，删除，移动  
+路径：  
+　　-绝对路径：总是从目录上开始  
+　　-相对路径：基本以当前环境为开始的一个相对的地方  
+```
+python
+# getcwd 获取当前的工作目录
+# 格式：os.getcwd()
+# 返回值:当前工作目录的字符串
+mydir = os.getcwd()
+print(mydir)
+
+
+# chdir() 改变当前的工作目录
+# 格式：os.chdir(路径)
+# 返回值：无
+os.chdir('/home/tlxy')  //linux下的
+print(os.getcwd())
+
+
+# listdir() 获取一个目录中所有子目录和文件的名称列表
+# 格式：os.listdir(路径)
+# 返回值：所有子目录和文件名称的列表
+print(os.listdir())
+
+
+# makedirs() 递归创建文件夹
+# 格式：os.makedirs(递归路径)
+# 返回值：无
+rst = os.makedirs("ZQ")
+```
+
+## os.path模块
+```
+python
+# abspath() 将路径转化为绝对路径
+# 格式：os.path.abspath('路径')
+# 返回值：路径的绝对路径形式
+absp = op.abspath(".")
+
+
+# join()将多个路径拼合成一个路径
+# 格式：os.path.join(路径1，路径2...)
+# 返回值：组合之后的新路径字符串
+bd = "/home/ZQ"
+fn = "ZZT"
+p = op.join(bd,fn)
+```
+
+
+## shutil模块
+```
+python
+
+
+```
