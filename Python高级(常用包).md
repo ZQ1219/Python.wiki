@@ -142,6 +142,8 @@ p = op.join(bd,fn)
 ## shutil模块
 ```
 python
-
+# copy() 复制文件的同时，可以给文件重命名
+# 返回值：返回目标路径
+rst = shutil.copy("/home/ZQ/ZZT","/home/ZLX/ZT")
 
 ```
